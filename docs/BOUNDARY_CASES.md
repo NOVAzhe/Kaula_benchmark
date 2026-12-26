@@ -12,3 +12,5 @@
 | 启动扣除出现负值 | 夹紧到 0 并记录告警阈值；对短 workload 改用放大版而非依赖夹紧 | `tools/net_bench.py` |
 | 编译器/工具缺失或参数非法 | 启动前显式检查并给出清晰错误，不产生半成品数据 | `tools/build.sh`, `tools/run.py` |
 | 令牌与凭据泄露 | 仅通过环境变量或 GitHub Actions Secret 注入，仓库内禁止出现任何凭据 | CI 与同步流水线 |
+| 套件源码/编译器缺失 | `tools/build.sh` 在编译前检查每个源码文件与编译器可执行性（兼容 PATH 命令与绝对路径），失败立即返回非 0 | `tools/build.sh` |
+| 短用例 CV 偏高 | 仅凭握手总耗时不可下结论；改用放大 40× + 扣启动净耗时（Round 3） | `tools/net_bench.py`, `src/amplified/` |

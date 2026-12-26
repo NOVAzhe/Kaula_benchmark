@@ -1,0 +1,26 @@
+
+import std.io
+import std.args
+
+u32 d[16777216]
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u64 n = 8388608
+    if v != 0 { n = 16777216 }
+    u64 i = 0
+    while i < n {
+        d[i] = as<u32>((i * 31 + 7) & 255)
+        i = i + 1
+    }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    u64 acc = 0
+    i = 0
+    while i < n {
+        acc = acc + as<u64>(d[i])
+        i = i + 1
+    }
+    std.io.println(as<i64>(acc))
+}

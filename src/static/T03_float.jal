@@ -1,0 +1,17 @@
+
+flt(rounds) [i = 0, x = 1.000001, acc = 0.0] = {
+    i >= rounds => acc;
+    x1 = x * 1.0000001 + 0.000001;
+    next i + 1, x1, acc + x1 / (x1 + 2.0);
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    print "go";
+    rounds = { v == 0 => 10000000; 20000000; };
+    out = u64.cast(flt(rounds) * 1000.0);
+    print out;
+    0;
+}

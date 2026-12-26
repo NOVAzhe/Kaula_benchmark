@@ -35,3 +35,14 @@
 | static | 全部改为静态全局缓冲区，三家同构 | 最终主排名口径 |
 | jal_design | Kaula 按 Jalium 语法习惯重写 | 排除语言惯用法差异 |
 | amplified | 短 workload 40× 放大 | 扣除启动后的可信净耗时 |
+
+## 5. 静态同构主口径（`src/static/`）
+
+第一轮发现 API 不对等后，将所有内存用例统一为三家等价的**静态全局缓冲区**：
+
+- C：`static unsigned int buf[N]`；
+- Kaula：`u32 buf[N]`；
+- Jalium：`buffer buf[N]:u32`（record 数组同理）。
+
+编译参数统一为 C `-O3`、Kaula `-release`、Jalium `--release`。由 `tools/build.sh static` 一键重建，由 `tools/run.py` 严格计时。
+对应数据：`results/static_handshake.json`（握手总耗时）。

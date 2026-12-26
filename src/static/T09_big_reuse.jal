@@ -1,0 +1,21 @@
+buffer p[16777216]:u32;
+touch_round(n, r, acc0)? [w = 0, acc = acc0] = {
+    w >= n => acc;
+    val = (w +% r *% 131 +% acc) & 255;
+    p[w] -> val;
+    next w + 1024, acc +% p[w];
+}
+run(n)? [r = 0, acc = 0] = {
+    r >= 16 => acc;
+    a = touch_round(n, r, acc)?;
+    next r +% 1, a;
+}
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    n = { v == 0 => 8388608; 16777216; };
+    print "go";
+    print run(n)?;
+    0;
+}

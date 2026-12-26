@@ -1,0 +1,26 @@
+
+import std.io
+import std.args
+
+u32 a[64]
+u32 b[32]
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u32 rounds = 60000
+    if v != 0 { rounds = 120000 }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    u32 acc = 0
+    u32 i = 0
+    while i < rounds {
+        a[i & 15] = as<u32>(i + 1)
+        b[i & 7] = as<u32>(i + 7)
+        u32 x = a[i & 15]
+        u32 y = b[i & 7]
+        acc = as<u32>(acc + x + y)
+        i = i + 1
+    }
+    std.io.println(as<i64>(acc))
+}

@@ -1,0 +1,21 @@
+buffer tab[268435456]:u32;
+init(n) [i = 0] = {
+    i >= n => 0;
+    tab[i] -> (i *% 2654435761 +% 1) & 268435455;
+    next i +% 1;
+}
+chase(rounds) [i = 0, idx = 0, acc = 0] = {
+    i >= rounds => acc;
+    j = tab[idx];
+    next i +% 1, j, acc +% j;
+}
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    do init(268435456);
+    print "go";
+    rounds = { v == 0 => 8000000; 16000000; };
+    print chase(rounds);
+    0;
+}

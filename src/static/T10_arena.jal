@@ -1,0 +1,19 @@
+buffer a[64]:u32;
+buffer b[32]:u32;
+run(rounds) [i = 0, acc = 0] = {
+    i >= rounds => acc;
+    a[i & 15] -> i + 1;
+    b[i & 7] -> i + 7;
+    x = a[i & 15];
+    y = b[i & 7];
+    next i +% 1, acc +% x +% y;
+}
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    rounds = { v == 0 => 60000; 120000; };
+    print "go";
+    print run(rounds);
+    0;
+}

@@ -120,6 +120,7 @@ def main():
     ap.add_argument("--langs", default=",".join(LANGS))
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT)
+    ap.add_argument("--cases", default="", help="逗号分隔的用例 stem，默认全部")
     args = ap.parse_args()
     if args.rounds < 1:
         ap.error("--rounds 必须 >= 1")
@@ -129,8 +130,13 @@ def main():
     if not args.bin_dir.is_dir():
         ap.error(f"--bin-dir 不存在: {args.bin_dir}")
 
+    selected = [x.strip() for x in args.cases.split(",") if x.strip()] if args.cases else None
+    if selected and any(x not in dict(CASES) for x in selected):
+        ap.error(f"--cases 含未知用例: {selected}")
     rows = []
     for stem, label in CASES:
+        if selected is not None and stem not in selected:
+            continue
         for v in VARIANTS:
             ans, stats = measure(args.bin_dir, stem, v, langs, args.rounds, args.timeout)
             rec = {
