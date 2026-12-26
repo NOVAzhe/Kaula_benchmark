@@ -1,0 +1,27 @@
+use Std.Memory;
+buffer pool[16777220]:u32;
+
+touch_round(off, n, r, acc0)? [w = 0, acc = acc0] = {
+    w >= n => acc;
+    val = (w +% r *% 131 +% acc) & 255;
+    pool[off + w] -> val;
+    next w + 1024, acc +% pool[off + w];
+}
+
+run(n)? [r = 0, acc = 0] = {
+    r >= 16 => acc;
+    off = Memory.arenaTake(edit pool, n)?;
+    a = touch_round(off, n, r, acc)?;
+    do Memory.arenaRewind(edit pool, 1)?;
+    next r +% 1, a;
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    n = { v == 0 => 8388608; 16777216; };
+    print "go";
+    print run(n) catch code => code;
+    0;
+}

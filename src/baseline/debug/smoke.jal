@@ -1,0 +1,3 @@
+print "ready";
+t = read;
+print 42;

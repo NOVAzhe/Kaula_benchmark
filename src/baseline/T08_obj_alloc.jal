@@ -1,0 +1,43 @@
+use Std.Memory;
+buffer pool[4000000]:u32;
+buffer items[400000]:u32;
+
+next_rand(x) = {
+    y = x ^ (x << 13);
+    z = y ^ (y >> 17);
+    z ^ (z << 5);
+}
+
+round_alloc(n)? [i = 0, x = 88675123] = {
+    i >= n => 0;
+    x1 = next_rand(x);
+    off = Memory.arenaTake(edit pool, 3)?;
+    pool[off] -> x1;
+    pool[off + 1] -> x1 ^ 1542469173;
+    pool[off + 2] -> (x1 >> 7) +% i;
+    items[i] -> off;
+    next i +% 1, x1;
+}
+
+sum_range(start, end) [i = start, acc = 0] = {
+    i >= end => acc;
+    off = items[i];
+    next i +% 1, acc +% pool[off] +% pool[off + 1] +% pool[off + 2];
+}
+
+run(rounds, n)? [r = 0, total = 0] = {
+    r >= rounds => total;
+    do round_alloc(n)?;
+    next r +% 1, total +% sum_range(0, n);
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    print "go";
+    n = { v == 0 => 200000; 400000; };
+    rounds = { v == 0 => 4; 3; };
+    print run(rounds, n) catch code => code;
+    0;
+}

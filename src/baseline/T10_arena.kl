@@ -1,0 +1,28 @@
+
+import std.io
+import std.args
+import std.memory
+
+fn alloc_round(rounds: u32) u32 {
+    u32 acc = 0
+    u32 i = 0
+    while i < rounds {
+        u32* a = as<u32*>(std.memory.kmm_v4_alloc(64))
+        u32* b = as<u32*>(std.memory.kmm_v4_alloc(32))
+        a[i & 15] = i + 1
+        b[i & 7] = i + 7
+        acc = acc + a[i & 15] + b[i & 7]
+        i = i + 1
+    }
+    return acc
+}
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u32 rounds = 60000
+    if v != 0 { rounds = 120000 }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    std.io.println(as<i64>(alloc_round(rounds)))
+}

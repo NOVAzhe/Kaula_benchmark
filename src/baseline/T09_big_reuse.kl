@@ -1,0 +1,31 @@
+
+import std.io
+import std.args
+import std.memory
+
+fn touch_big(n: u64, rounds: i64) u32 {
+    u32 acc = 0
+    i64 r = 0
+    while r < rounds {
+        u32* p = as<u32*>(std.memory.kmm_v4_alloc(n * 4))
+        u64 w = 0
+        while w < n {
+            u32 val = as<u32>((w + as<u64>(r) * 131 + as<u64>(acc)) & 255)
+            p[w] = val
+            acc = acc + p[w]
+            w = w + 1024
+        }
+        r = r + 1
+    }
+    return acc
+}
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u64 n = 8388608
+    if v != 0 { n = 16777216 }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    std.io.println(as<i64>(touch_big(n, 16)))
+}

@@ -1,0 +1,25 @@
+
+buffer flags[400001]:u8;
+
+mark(i, limit) [j = i * i] = {
+    j > limit => 0;
+    flags[j] -> 1;
+    next j + i;
+}
+
+countPrimes(limit) [i = 2, cnt = 0] = {
+    i > limit => cnt;
+    add = { flags[i] == 0 => 1; 0; };
+    when flags[i] == 0 and i <= limit / i { do mark(i, limit); }
+    next i + 1, cnt + add;
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    print "go";
+    limit = { v == 0 => 200000; 400000; };
+    print countPrimes(limit);
+    0;
+}

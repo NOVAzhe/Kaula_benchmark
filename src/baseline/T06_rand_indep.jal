@@ -1,0 +1,30 @@
+use Std.Memory;
+buffer pool[268435460]:u32;
+
+alloc_tab()? = Memory.arenaTake(edit pool, 268435456)?;
+
+init(off, n) [i = 0] = {
+    i >= n => 0;
+    pool[off + i] -> i *% 2654435761 +% 1;
+    next i +% 1;
+}
+
+rnd(off, rounds) [i = 0, x = 2463534242, acc = 0] = {
+    i >= rounds => acc;
+    x1 = x ^ (x << 13);
+    x2 = x1 ^ (x1 >> 17);
+    x3 = x2 ^ (x2 << 5);
+    next i +% 1, x3, acc +% pool[off + (x3 & 268435455)];
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    off = alloc_tab() catch code => code;
+    do init(off, 268435456);
+    print "go";
+    rounds = { v == 0 => 8000000; 16000000; };
+    print rnd(off, rounds);
+    0;
+}

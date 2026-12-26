@@ -1,0 +1,57 @@
+
+import std.io
+import std.args
+import std.memory
+
+struct Node {
+    a: u32
+    b: u32
+    c: u32
+}
+
+Node* items[400000]
+
+fn next_rand(x: u32) u32 {
+    u32 y = x ^ (x << 13)
+    u32 z = y ^ (y >> 17)
+    return z ^ (z << 5)
+}
+
+fn round_alloc(n: u32) u32 {
+    u32 x = 88675123
+    u32 i = 0
+    while i < n {
+        x = next_rand(x)
+        Node* p = as<Node*>(std.memory.kmm_v4_alloc(12))
+        p.a = x
+        p.b = x ^ 1542469173
+        p.c = (x >> 7) + i
+        items[i] = p
+        i = i + 1
+    }
+    u32 acc = 0
+    i = 0
+    while i < n {
+        Node* q = items[i]
+        acc = acc + q.a + q.b + q.c
+        i = i + 1
+    }
+    return acc
+}
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u32 n = 200000
+    i64 rounds = 4
+    if v != 0 { n = 400000; rounds = 3 }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    u32 total = 0
+    i64 r = 0
+    while r < rounds {
+        total = total + round_alloc(n)
+        r = r + 1
+    }
+    std.io.println(as<i64>(total))
+}

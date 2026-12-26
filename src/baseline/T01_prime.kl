@@ -1,0 +1,31 @@
+
+import std.io
+import std.args
+
+u8 flags[400001]
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u32 limit = 200000
+    if v != 0 { limit = 400000 }
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    u32 cnt = 0
+    u32 i = 2
+    while i <= limit {
+        if flags[i] == 0 {
+            cnt = cnt + 1
+            u64 ii = as<u64>(i) * as<u64>(i)
+            if ii <= as<u64>(limit) {
+                u64 j = ii
+                while j <= as<u64>(limit) {
+                    flags[as<u32>(j)] = 1
+                    j = j + as<u64>(i)
+                }
+            }
+        }
+        i = i + 1
+    }
+    std.io.println(as<i64>(cnt))
+}

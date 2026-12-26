@@ -1,0 +1,23 @@
+use Std.Memory;
+buffer pool[16777220]:u32;
+alloc_buf(n)? = Memory.arenaTake(edit pool, n)?;
+fill(off, n) [i = 0] = {
+    i >= n => 0;
+    pool[off + i] -> (i *% 31 +% 7) & 255;
+    next i +% 1;
+}
+scan(off, n) [i = 0, acc = u64(0)] = {
+    i >= n => acc;
+    next i +% 1, acc + u64.cast(pool[off + i]);
+}
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    n = { v == 0 => 8388608; 16777216; };
+    off = alloc_buf(n) catch code => code;
+    do fill(off, n);
+    print "go";
+    print scan(off, n);
+    0;
+}

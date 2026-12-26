@@ -1,0 +1,24 @@
+use Std.Memory;
+buffer pool[64]:u32;
+
+alloc_round(rounds)? [i = 0, acc = 0] = {
+    i >= rounds => acc;
+    a = Memory.arenaTake(edit pool, 16)?;
+    b = Memory.arenaTake(edit pool, 8)?;
+    pool[a + (i & 15)] -> i +% 1;
+    pool[b + (i & 7)] -> i +% 7;
+    x = pool[a + (i & 15)];
+    y = pool[b + (i & 7)];
+    do Memory.arenaRewind(edit pool, 2)?;
+    next i + 1, acc +% x +% y;
+}
+
+main = {
+    print "ready";
+    t = read;
+    v = t - '0';
+    print "go";
+    rounds = { v == 0 => 60000; 120000; };
+    print alloc_round(rounds) catch code => code;
+    0;
+}

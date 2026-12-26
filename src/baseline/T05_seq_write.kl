@@ -1,0 +1,23 @@
+
+import std.io
+import std.args
+import std.memory
+
+fn main() {
+    i64 v = std.args.kaula_args_get_i64(1, 0)
+    u64 n = 8388608
+    if v != 0 { n = 16777216 }
+    u32* d = as<u32*>(std.memory.kmm_v4_alloc(n * 4))
+    std.io.println("ready")
+    std.io.flush()
+    std.io.read_char()
+    u64 acc = 0
+    u64 i = 0
+    while i < n {
+        u32 x = as<u32>((i * 17 + acc) & 255)
+        d[i] = x
+        acc = acc + as<u64>(x)
+        i = i + 1
+    }
+    std.io.println(as<i64>(acc))
+}

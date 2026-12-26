@@ -1,0 +1,18 @@
+# 编译产物（可由 tools/build.sh 一键重建）
+bin/
+build/
+*.o
+*.out
+*.a
+*.so
+*.exe
+*.pyd
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# 编译器缓存
+cache/
+# 本地临时文件
+*.tmp
+*.log
+.env

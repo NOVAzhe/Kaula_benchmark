@@ -1,0 +1,182 @@
+[
+  {
+    "case": "T01_prime",
+    "label": "素数统计",
+    "variant": 0,
+    "checksum": 17984,
+    "kaula_ms": 0.712828,
+    "c_ms": 0.676018,
+    "c_over_kaula": 0.9483606143417487
+  },
+  {
+    "case": "T01_prime",
+    "label": "素数统计",
+    "variant": 1,
+    "checksum": 33860,
+    "kaula_ms": 1.103932,
+    "c_ms": 1.2017,
+    "c_over_kaula": 1.0885634260081238
+  },
+  {
+    "case": "T02_bitops",
+    "label": "整数位运算",
+    "variant": 0,
+    "checksum": 2502583451,
+    "kaula_ms": 33.096932,
+    "c_ms": 34.283826,
+    "c_over_kaula": 1.0358611487010336
+  },
+  {
+    "case": "T02_bitops",
+    "label": "整数位运算",
+    "variant": 1,
+    "checksum": 762303826,
+    "kaula_ms": 65.902326,
+    "c_ms": 65.86756,
+    "c_over_kaula": 0.9994724617155394
+  },
+  {
+    "case": "T03_float",
+    "label": "浮点计算",
+    "variant": 0,
+    "checksum": 7530189282,
+    "kaula_ms": 17.090182,
+    "c_ms": 17.13848,
+    "c_over_kaula": 1.002826067036618
+  },
+  {
+    "case": "T03_float",
+    "label": "浮点计算",
+    "variant": 1,
+    "checksum": 17010825263,
+    "kaula_ms": 34.058442,
+    "c_ms": 33.896128,
+    "c_over_kaula": 0.9952342505860955
+  },
+  {
+    "case": "T04_seq_read",
+    "label": "连续内存读取",
+    "variant": 0,
+    "checksum": 4278190080,
+    "kaula_ms": 3.944917,
+    "c_ms": 3.940843,
+    "c_over_kaula": 0.998967278652504
+  },
+  {
+    "case": "T04_seq_read",
+    "label": "连续内存读取",
+    "variant": 1,
+    "checksum": 8556380160,
+    "kaula_ms": 7.528472,
+    "c_ms": 7.373995,
+    "c_over_kaula": 0.9794809624051202
+  },
+  {
+    "case": "T05_seq_write",
+    "label": "连续内存写入",
+    "variant": 0,
+    "checksum": 8019507951,
+    "kaula_ms": 61.534761,
+    "c_ms": 62.351257,
+    "c_over_kaula": 1.013268857906184
+  },
+  {
+    "case": "T05_seq_write",
+    "label": "连续内存写入",
+    "variant": 1,
+    "checksum": 16039017199,
+    "kaula_ms": 125.016979,
+    "c_ms": 112.273886,
+    "c_over_kaula": 0.898069101477808
+  },
+  {
+    "case": "T06_rand_indep",
+    "label": "独立随机读取 (1 GiB)",
+    "variant": 0,
+    "checksum": 2308657361,
+    "kaula_ms": 103.009751,
+    "c_ms": 107.425699,
+    "c_over_kaula": 1.0428692231282066
+  },
+  {
+    "case": "T06_rand_indep",
+    "label": "独立随机读取 (1 GiB)",
+    "variant": 1,
+    "checksum": 1853175603,
+    "kaula_ms": 221.013169,
+    "c_ms": 203.6118,
+    "c_over_kaula": 0.9212654654076291
+  },
+  {
+    "case": "T07_rand_dep",
+    "label": "依赖随机读取 (1 GiB)",
+    "variant": 0,
+    "checksum": 0,
+    "kaula_ms": 15.41914,
+    "c_ms": 15.827213,
+    "c_over_kaula": 1.0264653540988666
+  },
+  {
+    "case": "T07_rand_dep",
+    "label": "依赖随机读取 (1 GiB)",
+    "variant": 1,
+    "checksum": 0,
+    "kaula_ms": 23.761449,
+    "c_ms": 25.144105,
+    "c_over_kaula": 1.0581890439425643
+  },
+  {
+    "case": "T08_obj_alloc",
+    "label": "普通对象分配",
+    "variant": 0,
+    "checksum": 1597141320,
+    "kaula_ms": 38.264405,
+    "c_ms": 31.807013,
+    "c_over_kaula": 0.8312428482815819
+  },
+  {
+    "case": "T08_obj_alloc",
+    "label": "普通对象分配",
+    "variant": 1,
+    "checksum": 1823034521,
+    "kaula_ms": 57.409774,
+    "c_ms": 51.490872,
+    "c_over_kaula": 0.896900796021249
+  },
+  {
+    "case": "T09_big_reuse",
+    "label": "大块内存复用",
+    "variant": 0,
+    "checksum": 9555,
+    "kaula_ms": 40.894833,
+    "c_ms": 0.419043,
+    "c_over_kaula": 0.010246844631936754
+  },
+  {
+    "case": "T09_big_reuse",
+    "label": "大块内存复用",
+    "variant": 1,
+    "checksum": 9555,
+    "kaula_ms": 68.699526,
+    "c_ms": 0.361255,
+    "c_over_kaula": 0.005258478784846346
+  },
+  {
+    "case": "T10_arena",
+    "label": "Arena 内存分配",
+    "variant": 0,
+    "checksum": 3600420000,
+    "kaula_ms": 1.83202,
+    "c_ms": 1.376076,
+    "c_over_kaula": 0.7511249877184747
+  },
+  {
+    "case": "T10_arena",
+    "label": "Arena 内存分配",
+    "variant": 1,
+    "checksum": 1515938112,
+    "kaula_ms": 2.993159,
+    "c_ms": 1.629133,
+    "c_over_kaula": 0.5442854856691542
+  }
+]
