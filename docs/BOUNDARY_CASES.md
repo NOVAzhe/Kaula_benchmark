@@ -16,3 +16,4 @@
 | 短用例 CV 偏高 | 仅凭握手总耗时不可下结论；改用放大 40× + 扣启动净耗时（Round 3） | `tools/net_bench.py`, `src/amplified/` |
 | Gitee 个人空仓库无法经 API 设为公开 | Gitee API v5 对空仓库返回 `422 空仓库不支持设置为公开仓库`；先由流水线推送首个提交，再以 `PATCH /repos/{owner}/{repo}` 传 `{"name":..., "private": false}` 切公开（`public` 参数在该接口无效，`name` 必填） | `.github/workflows/sync-gitee.yml`, 交付步骤 |
 | Gitee 同步目标从组织迁到个人空间 | 同步 URL 统一由 `GITEE_USER=zhe116` 拼接，README 与日志同步指向 `zhe116/Kaula_benchmark`，避免残留组织仓库链接 | `.github/workflows/sync-gitee.yml`, `README.md` |
+| 跨口径归档结果的校验和误判 | 不同轮次使用过 u8/u32、动态/静态缓冲等不同数据口径，校验和只在同一 `suite`（无 suite 字段时按归档文件名）内比对；同口径内仍零容忍 | `tools/verify.py:key` |

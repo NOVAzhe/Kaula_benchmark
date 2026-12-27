@@ -19,3 +19,10 @@
 - 删除组织下的 `kaula-universe/Kaula_benchmark`；
 - 在个人账号 `zhe116` 下新建 `Kaula_benchmark` 公开仓库；
 - 流水线 `sync-gitee.yml` 与 README 全部改为指向 `zhe116/Kaula_benchmark`，URL 由 `GITEE_USER` 拼接，消除跨空间残留。
+
+## Round 4 — 补齐净耗时/门禁工具与故障注入测试
+
+- 补回 `tools/net_bench.py`（逐次扣空程序启动耗时、短 workload 提示、负夹紧计数）；
+- 补回 `tools/verify.py`（校验和、CV、负夹紧、退化门禁；按 suite/归档文件隔离口径，修复跨口径误报）；
+- 新增 `tests/test_runner.py`（8 项边界与故障注入单元测试）；
+- 实测：8/8 单元测试通过，80 条归档结果门禁 PASS（0 告警），无任何基准源码改动。
