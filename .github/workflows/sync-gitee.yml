@@ -30,6 +30,6 @@ jobs:
           test -n "$GITEE_TOKEN"
           git config http.version HTTP/1.1
           git config http.postBuffer 524288000
-          URL="https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/kaula-universe/Kaula_benchmark.git"
+          URL="https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/Kaula_benchmark.git"
           git push --force "$URL" "HEAD:refs/heads/master"
-          echo "Synced $(git rev-parse HEAD) to gitee.com/kaula-universe/Kaula_benchmark"
+          echo "Synced $(git rev-parse HEAD) to gitee.com/${GITEE_USER}/Kaula_benchmark"

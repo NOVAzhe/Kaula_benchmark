@@ -3,7 +3,7 @@
 Kaula / C / Jalium 三语言同构基准测试仓库：收集全部测试代码、编译与测量方法、边界情况处理、收敛性验证与结果数据。
 
 - GitHub: https://github.com/NOVAzhe/Kaula_benchmark
-- Gitee（公开，由 GitHub 流水线同步）: https://gitee.com/kaula-universe/Kaula_benchmark
+- Gitee（公开，由 GitHub 流水线同步）: https://gitee.com/zhe116/Kaula_benchmark
 
 ## 目录
 

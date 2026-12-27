@@ -13,3 +13,9 @@
 - 新增 `tools/build.sh`：统一 C `-O3` / Kaula `-release` / Jalium `--release` 编译，预检工具链与源码完整性（已修复 PATH 命令检测）；
 - `tools/run.py` 增加 `--cases` 过滤与中位数/min/max/CV 统计；
 - 归档静态套件握手总耗时数据，并补全方法论与结果文档。
+
+## Round 3 — 同步目标改为个人 Gitee 空间
+
+- 删除组织下的 `kaula-universe/Kaula_benchmark`；
+- 在个人账号 `zhe116` 下新建 `Kaula_benchmark` 公开仓库；
+- 流水线 `sync-gitee.yml` 与 README 全部改为指向 `zhe116/Kaula_benchmark`，URL 由 `GITEE_USER` 拼接，消除跨空间残留。

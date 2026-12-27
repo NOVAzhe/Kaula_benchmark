@@ -14,3 +14,5 @@
 | 令牌与凭据泄露 | 仅通过环境变量或 GitHub Actions Secret 注入，仓库内禁止出现任何凭据 | CI 与同步流水线 |
 | 套件源码/编译器缺失 | `tools/build.sh` 在编译前检查每个源码文件与编译器可执行性（兼容 PATH 命令与绝对路径），失败立即返回非 0 | `tools/build.sh` |
 | 短用例 CV 偏高 | 仅凭握手总耗时不可下结论；改用放大 40× + 扣启动净耗时（Round 3） | `tools/net_bench.py`, `src/amplified/` |
+| Gitee 个人空仓库无法经 API 设为公开 | Gitee API v5 对空仓库返回 `422 空仓库不支持设置为公开仓库`；先由流水线推送首个提交，再以 `PATCH /repos/{owner}/{repo}` 传 `{"name":..., "private": false}` 切公开（`public` 参数在该接口无效，`name` 必填） | `.github/workflows/sync-gitee.yml`, 交付步骤 |
+| Gitee 同步目标从组织迁到个人空间 | 同步 URL 统一由 `GITEE_USER=zhe116` 拼接，README 与日志同步指向 `zhe116/Kaula_benchmark`，避免残留组织仓库链接 | `.github/workflows/sync-gitee.yml`, `README.md` |
